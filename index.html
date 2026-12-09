@@ -913,6 +913,53 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   .aos-reveal.aos-loading #opening .op-one { opacity: 0; translate: 0 56px; }
 }
 </style>
+<style data-8b-part="aos-titlebar">
+/* title bar: logo, a link for every section with a sliding marker on the current one, and the call to action (wide screens; smaller ones keep the Menu button) */
+#nav .nav__bar, #nav .nav__cta { display: none; }
+/* hamburger button: three bars in a navy tile the same size as the logo tile (screens too narrow for the title bar) */
+#nav .nav__menu { top: 10px; width: 50px; height: 50px; min-height: 0; padding: 0; border-radius: 16px; }
+#nav .nav__burger { position: relative; display: grid; gap: 5px; width: 20px; }
+#nav .nav__burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: translate 0.3s ease; }
+@media (hover: hover) { #nav .nav__menu:hover .nav__burger i:nth-child(2) { translate: 4px 0; } }
+@media (min-width: 1240px) {
+  #nav { height: 78px; }
+  #nav.is-hidden { transform: none; }
+  #nav::before { content: ""; position: absolute; top: 8px; left: calc(var(--gd-g) + 8px); right: calc(var(--gd-g) + 8px); height: 62px; border: 1px solid var(--gd-rim); border-radius: 999px;
+    background: linear-gradient(165deg, var(--gd-gloss), transparent 32% 73%, var(--gd-gloss)), rgb(240 245 253 / 80%);
+    box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade), 0 7px 22px rgb(var(--gd-shadow) / 18%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  #nav .nav__logo { top: 14px; left: calc(var(--gd-g) + 24px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #nav .nav__logo-full { height: 50px; }
+  #nav .nav__menu { display: none; }
+  #nav .nav__bar { display: block; position: absolute; top: 8px; left: 50%; height: 62px; translate: -50% 0; pointer-events: auto; }
+  #nav .nav__links { position: relative; display: flex; align-items: center; gap: 2px; height: 100%; }
+  #nav .nav__links a { position: relative; z-index: 1; display: block; padding: 10px clamp(8px, 0.75vw, 13px); border-radius: 999px; color: var(--color-2); font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: color 0.25s ease, background-color 0.25s ease; }
+  #nav .nav__links a[aria-current] { color: #fff; }
+  #nav .nav__ind { position: absolute; left: 0; top: 50%; width: var(--w, 0px); height: 33px; margin-top: -16.5px; translate: var(--x, 0px) 0; border-radius: 999px; background: linear-gradient(145deg, #173777, #051e4e); box-shadow: inset 0 1px 1px rgb(255 255 255 / 35%), 0 3px 10px rgb(5 30 78 / 25%); opacity: 0; pointer-events: none; transition: translate 0.45s cubic-bezier(0.24, 0.89, 0.26, 1), width 0.45s cubic-bezier(0.24, 0.89, 0.26, 1), opacity 0.3s ease; }
+  #nav .nav__links.has-current .nav__ind { opacity: 1; }
+  #opening .op-one { padding-top: 92px; }
+}
+@media (min-width: 1240px) and (hover: hover) { #nav .nav__links a:not([aria-current]):hover { background-color: rgb(5 30 78 / 8%); } }
+@media (min-width: 1500px) { #nav .nav__cta { display: inline-flex; position: absolute; top: 22px; right: calc(var(--gd-g) + 22px); pointer-events: auto; text-decoration: none; } }
+@media (prefers-reduced-motion: reduce) { #nav .nav__ind { transition: none; } }
+</style>
+<style data-8b-part="aos-phone">
+/* phone fixes */
+@media (max-width: 700px) {
+  /* hero: the address lines stop before the hamburger tile, and each headline line stays on one line */
+  #opening .op-where { padding-right: 52px; }
+  #opening .op-sub .ln__i { white-space: nowrap; }
+  #opening .op-in { padding-left: min(1.6em, 9vw); }
+  /* services: keep the left-hand text inside its card */
+  #services .sv-send { padding-left: 20px; }
+  #services .sv-return { padding-right: 6px; }
+  /* practices: two equal columns that can shrink on the narrowest phones instead of pushing the page sideways */
+  #team .tm-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #team .tm-card { min-width: 0; }
+}
+/* the narrowest phones: one practice card per row, so the titles are not broken mid-word */
+@media (max-width: 350px) { #team .tm-row { grid-template-columns: minmax(0, 1fr); } }
+</style>
 <script data-8b-part="aos-reveal-gate">
 /* hide-then-reveal only when the reveal script can run; undone after 4s if it never does */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -953,7 +1000,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 <!-- navigation: round logo mark top-left and a Menu button; full-screen menu with section links, address and phone -->
 <header id="nav" class="nav" data-8b-section="navigation">
   <a class="nav__logo" href="#opening"><img class="nav__logo-mark" src="img/logo-mark.png" alt="" width="170" height="192"><img class="nav__logo-full" src="img/logo.png" alt="" width="647" height="220"><span class="sr-only">Accounts Outsourcing Solutions, back to the top</span></a>
-  <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn-3__label">Menu</span></button>
+  <nav class="nav__bar" aria-label="Sections"><ul class="nav__links"><li class="nav__ind" aria-hidden="true"></li><li><a href="#services">Services</a></li><li><a href="#month">A month</a></li><li><a href="#clients">Industries</a></li><li><a href="#prices">Engagements</a></li><li><a href="#switch">Three steps</a></li><li><a href="#team">Practices</a></li><li><a href="#principle">Principle</a></li><li><a href="#faq">Questions</a></li><li><a href="#reviews">Promises</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <a class="m-btn-3 nav__cta" href="#contact"><span class="m-btn-3__label">Book a consultation</span></a>
+  <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="nav__burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <div class="menu" id="menu" hidden>
     <span class="menu__rule" aria-hidden="true"></span>
     <div class="menu__top">
@@ -966,8 +1015,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <li><a class="m-link-3" href="#month">A month</a></li>
         <li><a class="m-link-3" href="#clients">Industries</a></li>
         <li><a class="m-link-3" href="#prices">Engagements</a></li>
+        <li><a class="m-link-3" href="#switch">Three steps</a></li>
         <li><a class="m-link-3" href="#team">Practices</a></li>
+        <li><a class="m-link-3" href="#principle">Principle</a></li>
         <li><a class="m-link-3" href="#faq">Questions</a></li>
+        <li><a class="m-link-3" href="#reviews">Promises</a></li>
         <li><a class="m-link-3" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -1324,6 +1376,44 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     event.stopPropagation();
     shut(false);
     if (window.lenis) window.lenis.scrollTo(target); else target.scrollIntoView();
+  }));
+})();
+</script>
+<script data-8b-part="section-script:titlebar">
+(() => {
+  const list = document.querySelector('#nav .nav__links');
+  if (!list) return;
+  const items = [...list.querySelectorAll('a[href^="#"]')].map((a) => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter((i) => i.el);
+  let current = null;
+  const place = () => {
+    if (!current) return;
+    list.style.setProperty('--x', current.offsetLeft + 'px');
+    list.style.setProperty('--w', current.offsetWidth + 'px');
+  };
+  const spy = () => {
+    const line = innerHeight * 0.4;
+    let hit = null;
+    for (const i of items) if (i.el.getBoundingClientRect().top <= line) hit = i.a;
+    if (hit === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = hit;
+    if (current) current.setAttribute('aria-current', 'location');
+    list.classList.toggle('has-current', !!current);
+    place();
+  };
+  let tick = false;
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; spy(); }); }, { passive: true });
+  addEventListener('resize', () => { spy(); place(); });
+  addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  spy();
+  document.querySelectorAll('#nav .nav__links a[href^="#"], #nav .nav__cta').forEach((a) => a.addEventListener('click', (event) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.lenis) window.lenis.scrollTo(target); else target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
   }));
 })();
 </script>
